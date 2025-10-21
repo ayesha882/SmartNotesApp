@@ -1,6 +1,5 @@
 package com.example.smartnotes.ui
 
-import ads_mobile_sdk.h6
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -20,12 +19,9 @@ fun MainScreen(vm: MainViewModel = viewModel()) {
     val scrollState = rememberScrollState()
 
     Scaffold(topBar = {
-        TopAppBar(title = { Text("SmartNotes — Offline Summarizer") })
+        TopAppBar(title = { Text("SmartNotes — AI Enhanced") })
     }) { padding ->
-        Column(modifier = Modifier
-            .padding(padding)
-            .padding(16.dp)
-            .verticalScroll(scrollState)) {
+        Column(modifier = Modifier.padding(padding).padding(16.dp).verticalScroll(scrollState)) {
             OutlinedTextField(value = title, onValueChange = { title = it }, label = { Text("Title") }, modifier = Modifier.fillMaxWidth())
             Spacer(modifier = Modifier.height(8.dp))
             OutlinedTextField(value = content, onValueChange = { content = it }, label = { Text("Content") }, modifier = Modifier
@@ -46,7 +42,7 @@ fun MainScreen(vm: MainViewModel = viewModel()) {
                 Button(onClick = {
                     if (content.isNotBlank()) vm.summarizeText(content.trim())
                 }) {
-                    Text("Summarize")
+                    Text("Summarize (RAG-enriched)")
                 }
             }
             Spacer(modifier = Modifier.height(16.dp))
@@ -59,7 +55,7 @@ fun MainScreen(vm: MainViewModel = viewModel()) {
                     Column(modifier = Modifier.padding(12.dp)) {
                         Text(n.title, style = MaterialTheme.typography.subtitle1)
                         Spacer(modifier = Modifier.height(4.dp))
-                        Text(n.content, maxLines = 4)
+                        Text(n.content, maxLines = 10)
                     }
                 }
             }
